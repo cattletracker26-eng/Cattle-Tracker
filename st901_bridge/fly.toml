@@ -1,0 +1,14 @@
+app = "st901-bridge"
+primary_region = "hkg"
+
+[build]
+
+[[services]]
+  internal_port = 5055
+  protocol = "tcp"
+
+  [[services.ports]]
+    port = 5055
+
+[env]
+  PORT = "5055"

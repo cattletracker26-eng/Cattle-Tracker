@@ -1,0 +1,34 @@
+# Service account keys and secrets
+**/serviceAccountKey.json
+**/*serviceAccountKey*.json
+*.pem
+*.key
+
+# Environment files
+.env
+.env.*
+*.env
+
+# Firebase
+firebase-debug.log
+.firebase/
+
+# Node
+node_modules/
+npm-debug.log
+
+# Flutter/Dart
+.dart_tool/
+.packages
+build/
+*.iml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

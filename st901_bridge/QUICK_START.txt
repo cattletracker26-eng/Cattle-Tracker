@@ -1,0 +1,74 @@
+═══════════════════════════════════════════════════════════════
+  ST-901 BRIDGE SERVER - QUICK START GUIDE
+═══════════════════════════════════════════════════════════════
+
+1. INSTALL DEPENDENCIES
+   ─────────────────────
+   Open terminal in this folder and run:
+   > npm install
+
+
+2. START THE SERVER
+   ────────────────
+   > npm start
+   
+   Keep this terminal open! The server must stay running.
+
+
+3. EXPOSE TO INTERNET (Choose ONE method)
+   ───────────────────────────────────────
+   
+   METHOD A: ngrok (Recommended - Free, No Credit Card)
+   ────────────────────────────────────────────────────
+   a) Download ngrok from: https://ngrok.com/download
+   b) Extract and run in a NEW terminal:
+      > ngrok tcp 5055
+   c) Copy the address shown (e.g., 0.tcp.ngrok.io:12345)
+   d) Configure your ST-901 tracker with this address
+   
+   METHOD B: Port Forwarding
+   ──────────────────────────
+   a) Find your local IP: ipconfig (Windows)
+   b) Forward port 5055 on your router to your computer
+   c) Find your public IP: visit whatismyip.com
+   d) Configure ST-901 tracker with your public IP:5055
+
+
+4. CONFIGURE ST-901 TRACKER
+   ────────────────────────
+   Use SMS command or configuration software:
+   - Server: [IP or domain from step 3]
+   - Port: [Port from step 3]
+   - Protocol: TCP
+   - Format: H02
+
+
+5. TEST IT
+   ───────
+   Run the simulator in another terminal:
+   > npm test
+   
+   Or wait for your physical tracker to connect.
+   Check your Flutter app - trackers should appear on the map!
+
+
+═══════════════════════════════════════════════════════════════
+  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+❌ Port 5055 already in use?
+   → Change PORT in index.js or use: PORT=5056 npm start
+
+❌ Firebase connection error?
+   → Check serviceAccountKey.json exists and is valid
+
+❌ Tracker not connecting?
+   → Check firewall allows port 5055
+   → Verify ngrok is running (if using ngrok)
+   → Test with simulator first: npm test
+
+❌ No data in Firestore?
+   → Check server console for error messages
+   → Verify Firestore is enabled in Firebase Console
+
+═══════════════════════════════════════════════════════════════

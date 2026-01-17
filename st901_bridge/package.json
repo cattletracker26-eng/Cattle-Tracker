@@ -1,0 +1,17 @@
+{
+    "name": "st901-bridge",
+    "version": "1.0.0",
+    "description": "TCP bridge for ST-901 trackers to Firebase",
+    "main": "index.js",
+    "scripts": {
+        "start": "node index.js",
+        "test": "node simulate_tracker.js",
+        "dev": "node index.js"
+    },
+    "dependencies": {
+        "firebase-admin": "^12.0.0"
+    },
+    "engines": {
+        "node": ">=14.0.0"
+    }
+}
